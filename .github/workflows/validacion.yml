@@ -1,0 +1,25 @@
+name: Validación de actividad Java
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Compilar con Maven
+        run: mvn -q -DskipTests package
+
+      - name: Ejecutar verificador completo
+        run: java -cp target/classes edu.uniquindio.logica.ProgresoTestRunner --all
